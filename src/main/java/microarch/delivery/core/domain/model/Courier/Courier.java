@@ -23,7 +23,7 @@ import java.util.UUID;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public final class Courier extends Aggregate<UUID> {
-    private static final int MAX_VOLUME = 20;
+    private static final Volume MAX_VOLUME = Volume.mustCreate(20);
 
     @OneToMany(
             cascade = CascadeType.ALL,
@@ -44,7 +44,7 @@ public final class Courier extends Aggregate<UUID> {
             name = "value",
             column = @Column(name = "total_volume", nullable = false)
     )
-    private int totalVolume;
+    private Volume totalVolume = Volume.mustCreate(0);
 
     private Courier(UUID id, String name, Location location) {
         super(id);
@@ -71,9 +71,16 @@ public final class Courier extends Aggregate<UUID> {
         Objects.requireNonNull(volume, "volume");
         Objects.requireNonNull(assignmentLocation, "assignmentLocation");
 
-        int newVolume = this.totalVolume + volume.getVolume();
+        boolean isExists = assignments
+                .stream()
+                .anyMatch(assignment -> assignment.getOrderId().equals(orderId));
+        if (isExists) {
+            return UnitResult.success();
+        }
 
-        if (newVolume > MAX_VOLUME) {
+        var newVolumeResult = this.totalVolume.add(volume, MAX_VOLUME);
+
+        if (newVolumeResult.isFailure()) {
             return UnitResult.failure(Errors.courierTooMuchVolume());
         }
 
@@ -83,7 +90,7 @@ public final class Courier extends Aggregate<UUID> {
         }
         assignments.add(assignmentResult.getValue());
 
-        this.totalVolume = newVolume;
+        this.totalVolume = newVolumeResult.getValue();
         return UnitResult.success();
     }
 
@@ -91,16 +98,20 @@ public final class Courier extends Aggregate<UUID> {
         Objects.requireNonNull(orderId, "orderId");
         var assignment = assignments
                 .stream()
-                .filter(item->item.getStatus().equals(Status.ASSIGNED) && item.getOrderId().equals(orderId))
+                .filter(item -> item.getStatus().equals(Status.ASSIGNED) && item.getOrderId().equals(orderId))
                 .findAny();
 
-        if(assignment.isEmpty()){
+        if (assignment.isEmpty()) {
             return UnitResult.failure(Errors.courierCannotFindAssignment());
         }
 
         var completeResult = assignment.get().complete(location);
         if (completeResult.isFailure()) {
             return completeResult;
+        }
+        var newVolumeResult = totalVolume.remove(assignment.get().getVolume());
+        if (newVolumeResult.isFailure()) {
+            return UnitResult.failure(newVolumeResult.getError());
         }
 
         return UnitResult.success();
@@ -120,10 +131,12 @@ public final class Courier extends Aggregate<UUID> {
             return Error.of("courier.too.much.volume.assigned",
                     "Слишком большая нагрузка на курьера");
         }
+
         public static Error courierCannotFindAssignment() {
             return Error.of("courier.cannot.find.assignment",
                     "Назначение курьера не найдено");
         }
+
         public static Error courierTooFarFromCurrentLocation() {
             return Error.of("courier.too.far.from.current.location",
                     "Курьер слишком далеко от текущей позиции");

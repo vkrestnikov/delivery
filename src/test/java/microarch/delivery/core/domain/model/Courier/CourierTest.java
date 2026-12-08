@@ -33,7 +33,7 @@ class CourierTest {
         // Assert
         assertThat(result.isSuccess()).isTrue();
         var courier = result.getValue();
-        assertThat(courier.getTotalVolume()).isEqualTo(0);
+        assertThat(courier.getTotalVolume()).isEqualTo(Volume.mustCreate(0));
         assertThat(courier.getAssignments().size()).isEqualTo(0);
     }
 
