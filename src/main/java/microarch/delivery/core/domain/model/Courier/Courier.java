@@ -98,7 +98,11 @@ public final class Courier extends Aggregate<UUID> {
             return UnitResult.failure(Errors.courierCannotFindAssignment());
         }
 
-        assignment.get().complete(location);
+        var completeResult = assignment.get().complete(location);
+        if (completeResult.isFailure()) {
+            return completeResult;
+        }
+
         return UnitResult.success();
     }
 
