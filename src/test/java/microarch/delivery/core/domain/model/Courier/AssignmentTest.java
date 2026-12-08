@@ -1,6 +1,8 @@
-package microarch.delivery.core.domain.model;
+package microarch.delivery.core.domain.model.Courier;
 
-import microarch.delivery.core.domain.model.Courier.Assignment;
+import microarch.delivery.core.domain.model.Location;
+import microarch.delivery.core.domain.model.Status;
+import microarch.delivery.core.domain.model.Volume;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

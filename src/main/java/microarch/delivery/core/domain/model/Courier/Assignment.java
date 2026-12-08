@@ -24,7 +24,7 @@ import java.util.UUID;
 
 public final class Assignment extends BaseEntity<UUID> {
 
-    @Column(name = "orderId")
+    @Column(name = "order_id")
     @Getter
     private final UUID orderId;
 
