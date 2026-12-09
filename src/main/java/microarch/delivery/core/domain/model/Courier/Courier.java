@@ -66,6 +66,11 @@ public final class Courier extends Aggregate<UUID> {
         return create(name, location).getValueOrThrow();
     }
 
+    public Volume getFreeVolume() {
+        var freeVolume = MAX_VOLUME.del(totalVolume);
+        return freeVolume.getValue();
+    }
+
     public UnitResult<Error> assign(UUID orderId, Volume volume, Location assignmentLocation) {
         Objects.requireNonNull(orderId, "orderId");
         Objects.requireNonNull(volume, "volume");
@@ -109,7 +114,7 @@ public final class Courier extends Aggregate<UUID> {
         if (completeResult.isFailure()) {
             return completeResult;
         }
-        var newVolumeResult = totalVolume.remove(assignment.get().getVolume());
+        var newVolumeResult = totalVolume.del(assignment.get().getVolume());
         if (newVolumeResult.isFailure()) {
             return UnitResult.failure(newVolumeResult.getError());
         }

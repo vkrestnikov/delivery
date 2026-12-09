@@ -46,7 +46,7 @@ public final class Volume extends ValueObject<Volume> implements Comparable<Volu
         return Volume.create(newVolume);
     }
 
-    public Result<Volume, Error> remove(Volume volume) {
+    public Result<Volume, Error> del(Volume volume) {
         int newVolume = this.volume - volume.getVolume();
         return Volume.create(newVolume);
     }
