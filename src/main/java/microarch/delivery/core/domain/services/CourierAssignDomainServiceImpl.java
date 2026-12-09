@@ -27,8 +27,6 @@ public final class CourierAssignDomainServiceImpl implements CourierAssignDomain
         Volume orderVolume = order.getVolume();
         Location orderLocation = order.getLocation();
 
-//        Comparator<Courier> comparator =
-//                (courier1, courier2) -> orderLocation.distance(courier1.getLocation());
         Comparator<Courier> byDistance = Comparator.comparingInt(
                 courier -> orderLocation.distance(courier.getLocation())
         );
