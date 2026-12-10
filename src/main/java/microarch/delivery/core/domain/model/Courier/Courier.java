@@ -118,6 +118,7 @@ public final class Courier extends Aggregate<UUID> {
         if (newVolumeResult.isFailure()) {
             return UnitResult.failure(newVolumeResult.getError());
         }
+        totalVolume = newVolumeResult.getValue();
 
         return UnitResult.success();
     }
