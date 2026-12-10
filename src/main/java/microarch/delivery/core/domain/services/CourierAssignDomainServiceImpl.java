@@ -32,7 +32,7 @@ public final class CourierAssignDomainServiceImpl implements CourierAssignDomain
         );
         var nearestCourier = courierList
                 .stream()
-                .filter(courier -> courier.getFreeVolume().compareTo(orderVolume) >= 0)
+                .filter(courier -> courier!=null && courier.getFreeVolume().compareTo(orderVolume) >= 0)
                 .min(byDistance);
         if (nearestCourier.isPresent()) {
             var courierAssignmentResult = nearestCourier
