@@ -109,10 +109,8 @@ class CourierAssignDomainServiceTest {
         // Assert
         assertThat(result.isSuccess()).isTrue();
         assertThat(result.getValue()).isSameAs(courier);
-        assertThat(courier.getAssignments()
-                        .stream()
-                        .filter(assignment -> assignment.getOrderId().equals(order.getId())).count())
-                .isEqualTo(1);
+        assertThat(courier.getAssignments().stream().filter(assignment -> assignment.getOrderId().equals(order.getId()))
+                .count()).isEqualTo(1);
         assertThat(courier.getFreeVolume()).isEqualTo(Volume.mustCreate(0));
         assertThat(order.getStatus()).isEqualTo(OrderStatus.ASSIGNED);
     }

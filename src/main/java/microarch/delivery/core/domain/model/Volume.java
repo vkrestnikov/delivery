@@ -58,8 +58,7 @@ public final class Volume extends ValueObject<Volume> implements Comparable<Volu
 
     public static class Errors {
         public static Error volumeTooMuch() {
-            return Error.of("volume.too.much.",
-                    "Слишком большая нагрузка");
+            return Error.of("volume.too.much.", "Слишком большая нагрузка");
         }
     }
 }

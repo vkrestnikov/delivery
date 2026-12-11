@@ -72,16 +72,11 @@ public final class Order extends Aggregate<UUID> {
 
     public static final class Errors {
         public static Error notCreatedState() {
-            return Error.of(
-                    "order.is.not.created.state",
-                    "Заказ не в статусе CREATED"
-            );
+            return Error.of("order.is.not.created.state", "Заказ не в статусе CREATED");
         }
+
         public static Error notAssignedState() {
-            return Error.of(
-                    "order.is.not.assigned.state",
-                    "Заказ не в статусе ASSIGNED"
-            );
+            return Error.of("order.is.not.assigned.state", "Заказ не в статусе ASSIGNED");
         }
     }
 }
