@@ -17,8 +17,7 @@ class CourierTest {
         // Act
 
         // Assert
-        assertThat(Courier.class.getSuperclass().getSimpleName())
-                .isEqualTo("Aggregate");
+        assertThat(Courier.class.getSuperclass().getSimpleName()).isEqualTo("Aggregate");
     }
 
     @Test

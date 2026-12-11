@@ -30,8 +30,7 @@ public final class Location extends ValueObject<Location> {
     private final int y;
 
     public static Result<Location, Error> create(int x, int y) {
-        var err = Guard.combine(
-                Guard.againstOutOfRange(x, MIN_COORDINATE, MAX_COORDINATE, "x"),
+        var err = Guard.combine(Guard.againstOutOfRange(x, MIN_COORDINATE, MAX_COORDINATE, "x"),
                 Guard.againstOutOfRange(y, MIN_COORDINATE, MAX_COORDINATE, "y"));
         if (err != null)
             return Result.failure(err);

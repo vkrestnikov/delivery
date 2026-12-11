@@ -4,8 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum Status {
-    ASSIGNED,
-    COMPLETED;
+    ASSIGNED, COMPLETED;
 
     @JsonCreator
     public static Status fromValue(String value) {

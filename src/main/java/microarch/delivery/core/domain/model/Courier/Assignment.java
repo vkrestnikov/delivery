@@ -49,7 +49,7 @@ public final class Assignment extends BaseEntity<UUID> {
     }
 
     public static Result<Assignment, Error> create(UUID orderId, Volume volume, Status status,
-                                                   Location assignmentLocation) {
+            Location assignmentLocation) {
         Objects.requireNonNull(orderId, "orderId");
         Objects.requireNonNull(volume, "volume");
         Objects.requireNonNull(status, "status");
@@ -62,8 +62,7 @@ public final class Assignment extends BaseEntity<UUID> {
         return Result.success(assignment);
     }
 
-    public static Assignment mustCreate(UUID orderId, Volume volume, Status status,
-                                        Location assignmentLocation) {
+    public static Assignment mustCreate(UUID orderId, Volume volume, Status status, Location assignmentLocation) {
         return create(orderId, volume, status, assignmentLocation).getValueOrThrow();
     }
 
@@ -78,13 +77,11 @@ public final class Assignment extends BaseEntity<UUID> {
 
     public static class Errors {
         public static Error assignmentMustBeAssigned() {
-            return Error.of("assignment.must.have.assigned.state",
-                    "Assignment must have assigned state");
+            return Error.of("assignment.must.have.assigned.state", "Assignment must have assigned state");
         }
 
         public static Error courierTooFarFromAssignment() {
-            return Error.of("courier.too.far.from.assignment",
-                    "Cannot complete assignment. Courier too far.");
+            return Error.of("courier.too.far.from.assignment", "Cannot complete assignment. Courier too far.");
         }
     }
 }

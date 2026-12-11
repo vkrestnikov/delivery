@@ -5,9 +5,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import microarch.delivery.core.domain.model.Status;
 
 public enum OrderStatus {
-    CREATED,
-    ASSIGNED,
-    COMPLETED;
+    CREATED, ASSIGNED, COMPLETED;
 
     @JsonCreator
     public static Status fromValue(String value) {
