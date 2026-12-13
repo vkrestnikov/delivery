@@ -65,6 +65,18 @@ class MoveCourierControllerTest {
     }
 
     @Test
+    void moveCourier_ShouldReturnBadRequest_WhenRequiredCoordinateIsMissing() throws Exception {
+        // Arrange
+        var courierId = UUID.randomUUID();
+
+        // Act & Assert
+        mockMvc.perform(post("/api/v1/couriers/{courierId}/move", courierId).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"x\":2}")).andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value(400))
+                .andExpect(jsonPath("$.message").isNotEmpty());
+        verifyNoInteractions(moveCourierCommandHandler);
+    }
+
+    @Test
     void moveCourier_ShouldReturnBadRequest_WhenLocationCreationFails() throws Exception {
         // Arrange
         var courierId = UUID.randomUUID();
