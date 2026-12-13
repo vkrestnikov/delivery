@@ -302,6 +302,7 @@
                 <executions>
                     <execution>
                         <id>generate-sources</id>
+                        <phase>generate-sources</phase>
                         <goals>
                             <goal>generate</goal>
                         </goals>
@@ -309,6 +310,7 @@
                             <inputSpec>${project.basedir}/src/main/openapi/openapi.yml</inputSpec>
                             <generatorName>spring</generatorName>
                             <output>${project.build.directory}/generated-sources/openapi</output>
+                            <addCompileSourceRoot>true</addCompileSourceRoot>
                             <apiPackage>microarch.delivery.adapters.in.http.api</apiPackage>
                             <modelPackage>microarch.delivery.adapters.in.http.model</modelPackage>
 
@@ -318,6 +320,7 @@
                                 <skipPom>true</skipPom>
                                 <generateApiTests>false</generateApiTests>
                                 <generateModelTests>false</generateModelTests>
+                                <useSpringBoot3>true</useSpringBoot3>
                                 <useTags>true</useTags>
                             </configOptions>
 
