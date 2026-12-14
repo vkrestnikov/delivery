@@ -25,16 +25,20 @@ class OrderTest {
         assertThat(order.getStatus()).isEqualTo(OrderStatus.CREATED);
         assertThat(orderResult.isSuccess()).isTrue();
 
-        var result1 = order.complete();
+        var result1 = order.canComplete();
         assertThat(result1.isSuccess()).isFalse();
 
-        var result2 = order.assign();
-        assertThat(result2.isSuccess()).isTrue();
+        var result2 = order.complete();
+        assertThat(result2.isSuccess()).isFalse();
 
-        var result3 = order.complete();
+        var result3 = order.assign();
         assertThat(result3.isSuccess()).isTrue();
+        assertThat(order.canComplete().isSuccess()).isTrue();
 
-        var result4 = order.assign();
-        assertThat(result4.isSuccess()).isFalse();
+        var result4 = order.complete();
+        assertThat(result4.isSuccess()).isTrue();
+
+        var result5 = order.assign();
+        assertThat(result5.isSuccess()).isFalse();
     }
 }

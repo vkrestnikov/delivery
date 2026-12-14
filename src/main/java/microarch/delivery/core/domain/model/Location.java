@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static java.lang.Math.abs;
 
@@ -36,6 +37,12 @@ public final class Location extends ValueObject<Location> {
             return Result.failure(err);
 
         return Result.success(new Location(x, y));
+    }
+
+    public static Location random() {
+        var random = ThreadLocalRandom.current();
+        return mustCreate(random.nextInt(MIN_COORDINATE, MAX_COORDINATE + 1),
+                random.nextInt(MIN_COORDINATE, MAX_COORDINATE + 1));
     }
 
     public int distance(Location other) {

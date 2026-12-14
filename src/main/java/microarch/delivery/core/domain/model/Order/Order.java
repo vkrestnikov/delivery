@@ -11,12 +11,17 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import microarch.delivery.core.domain.model.Location;
 import microarch.delivery.core.domain.model.Volume;
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.OptimisticLockType;
+import org.hibernate.annotations.OptimisticLocking;
 
 import java.util.Objects;
 import java.util.UUID;
 
 @Entity
 @Table(name = "orders")
+@DynamicUpdate
+@OptimisticLocking(type = OptimisticLockType.DIRTY)
 @Getter
 @NoArgsConstructor(force = true, access = AccessLevel.PROTECTED)
 public final class Order extends Aggregate<UUID> {
@@ -62,9 +67,17 @@ public final class Order extends Aggregate<UUID> {
         return UnitResult.success();
     }
 
-    public UnitResult<Error> complete() {
+    public UnitResult<Error> canComplete() {
         if (this.status != OrderStatus.ASSIGNED) {
             return UnitResult.failure(Errors.notAssignedState());
+        }
+        return UnitResult.success();
+    }
+
+    public UnitResult<Error> complete() {
+        var canCompleteResult = canComplete();
+        if (canCompleteResult.isFailure()) {
+            return canCompleteResult;
         }
         this.status = OrderStatus.COMPLETED;
         return UnitResult.success();
