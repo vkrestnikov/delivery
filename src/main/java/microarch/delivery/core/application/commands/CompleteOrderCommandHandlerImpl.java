@@ -4,7 +4,6 @@ import libs.errs.Error;
 import libs.errs.GeneralErrors;
 import libs.errs.UnitResult;
 import microarch.delivery.core.domain.model.Order.Order;
-import microarch.delivery.core.domain.model.Order.OrderStatus;
 import microarch.delivery.core.ports.CourierRepository;
 import microarch.delivery.core.ports.OrderRepository;
 import org.springframework.stereotype.Service;
@@ -32,8 +31,9 @@ public class CompleteOrderCommandHandlerImpl implements CompleteOrderCommandHand
         if (orderOpt.isEmpty())
             return UnitResult.failure(GeneralErrors.notFound("order", command.getOrderId()));
         var order = orderOpt.get();
-        if (order.getStatus() != OrderStatus.ASSIGNED)
-            return UnitResult.failure(Order.Errors.notAssignedState());
+        var canCompleteResult = order.canComplete();
+        if (canCompleteResult.isFailure())
+            return canCompleteResult;
 
         var completeAssignmentResult = courier.completeAssignment(order.getId());
         if (completeAssignmentResult.isFailure())
