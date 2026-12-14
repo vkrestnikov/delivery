@@ -67,9 +67,17 @@ public final class Order extends Aggregate<UUID> {
         return UnitResult.success();
     }
 
-    public UnitResult<Error> complete() {
+    public UnitResult<Error> canComplete() {
         if (this.status != OrderStatus.ASSIGNED) {
             return UnitResult.failure(Errors.notAssignedState());
+        }
+        return UnitResult.success();
+    }
+
+    public UnitResult<Error> complete() {
+        var canCompleteResult = canComplete();
+        if (canCompleteResult.isFailure()) {
+            return canCompleteResult;
         }
         this.status = OrderStatus.COMPLETED;
         return UnitResult.success();

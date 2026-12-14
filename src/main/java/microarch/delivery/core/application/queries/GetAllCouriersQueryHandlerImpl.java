@@ -1,7 +1,6 @@
 package microarch.delivery.core.application.queries;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import libs.errs.Error;
 import libs.errs.Result;
 import microarch.delivery.core.application.queries.dto.CourierDto;
@@ -10,8 +9,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class GetAllCouriersQueryHandlerImpl implements GetAllCouriersQueryHandler {
-    @PersistenceContext
-    private EntityManager em;
+    private final EntityManager em;
+
+    public GetAllCouriersQueryHandlerImpl(EntityManager em) {
+        this.em = em;
+    }
 
     @Override
     @Transactional(readOnly = true)

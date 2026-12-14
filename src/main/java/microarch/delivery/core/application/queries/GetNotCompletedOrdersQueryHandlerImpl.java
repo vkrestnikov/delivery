@@ -1,7 +1,6 @@
 package microarch.delivery.core.application.queries;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import libs.errs.Error;
 import libs.errs.Result;
 import microarch.delivery.core.application.queries.dto.OrderDto;
@@ -13,8 +12,11 @@ import java.util.List;
 
 @Service
 public class GetNotCompletedOrdersQueryHandlerImpl implements GetNotCompletedOrdersQueryHandler {
-    @PersistenceContext
-    private EntityManager em;
+    private final EntityManager em;
+
+    public GetNotCompletedOrdersQueryHandlerImpl(EntityManager em) {
+        this.em = em;
+    }
 
     @Override
     @Transactional(readOnly = true)
