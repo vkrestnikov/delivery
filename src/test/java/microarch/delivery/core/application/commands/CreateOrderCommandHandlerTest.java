@@ -28,7 +28,7 @@ class CreateOrderCommandHandlerTest {
     void CreateOrderCommandHandler_ShouldSaveCreatedOrder_WhenOrderIsNew() {
         var orderId = UUID.randomUUID();
         when(orderRepository.findById(orderId)).thenReturn(Optional.empty());
-        when(geoClient.getLocation("Country, City, Street, 1, 2")).thenReturn(Location.mustCreate(4, 5));
+        when(geoClient.getLocation("Street")).thenReturn(Location.mustCreate(4, 5));
         var handler = new CreateOrderCommandHandlerImpl(orderRepository, geoClient);
         var command = CreateOrderCommand.create(orderId, "Country", "City", "Street", "1", "2", 3).getValue();
 

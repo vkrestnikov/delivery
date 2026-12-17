@@ -24,9 +24,7 @@ public class CreateOrderCommandHandlerImpl implements CreateOrderCommandHandler 
         if (orderRepository.findById(command.getOrderId()).isPresent())
             return UnitResult.success();
 
-        var address = String.join(", ", command.getCountry(), command.getCity(), command.getStreet(),
-                command.getHouse(), command.getApartment());
-        var location = geoClient.getLocation(address);
+        var location = geoClient.getLocation(command.getStreet());
         var createResult = Order.create(command.getOrderId(), location, command.getVolume());
         if (createResult.isFailure())
             return UnitResult.failure(createResult.getError());
